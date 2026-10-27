@@ -701,7 +701,7 @@ def _repair_article(output: dict):
     if isinstance(article, dict):
         return article
     if isinstance(article, str):
-        cleaned = re.sub(r".*?</think>", "", article, flags=re.DOTALL).strip()
+        cleaned = re.sub(r"</think>.*?</think>", "", article, flags=re.DOTALL).strip()
         cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", cleaned).strip()
         candidates = [cleaned]
         if not cleaned.rstrip().endswith("}"):
