@@ -827,6 +827,15 @@ def main(topic: str = None, resume: bool = False, publish: bool = False):
             print("No topic available — skipping run")
             return
         print(f"Topic: {topic}")
+        # Persist topic so --resume continues the SAME article (2026-10-27:
+        # resume used to fall back to 'unknown' and create unknown.astro)
+        _st = load_state() or {}
+        _st["topic"] = topic
+        try:
+            with open(STATE_FILE, "w") as f:
+                json.dump(_st, f, indent=2)
+        except OSError as e:
+            print(f"(topic persist failed: {e})")
     else:
         state = load_state()
         topic = state.get("topic", "unknown")
