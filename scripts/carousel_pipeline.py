@@ -769,9 +769,31 @@ def _enrich_article(article: dict, output: dict, slug: str):
     if cleaned != body:
         changed = True
         body = cleaned
+    # AU spelling enforcement (2026-10-27: 'color', 'organization' found in draft)
+    _AU_PAIRS = [
+        ("color", "colour"), ("colors", "colours"), ("colored", "coloured"), ("coloring", "colouring"),
+        ("favor", "favour"), ("favorable", "favourable"), ("favorite", "favourite"),
+        ("behavior", "behaviour"), ("behaviors", "behaviours"), ("behavioral", "behavioural"),
+        ("organization", "organisation"), ("organizations", "organisations"), ("organizational", "organisational"),
+        ("organize", "organise"), ("organized", "organised"),
+        ("analyze", "analyse"), ("analyzed", "analysed"), ("analyzing", "analysing"),
+        ("optimize", "optimise"), ("optimized", "optimised"), ("optimizing", "optimising"),
+        ("optimization", "optimisation"),
+        ("center", "centre"), ("centers", "centres"),
+        ("meter", "metre"), ("meters", "metres"),
+        ("fiber", "fibre"), ("fibers", "fibres"),
+    ]
+    _conv = 0
+    for _us, _au in _AU_PAIRS:
+        body, n1 = re.subn(rf"\b{_us}\b", _au, body)
+        body, n2 = re.subn(rf"\b{_us.capitalize()}\b", _au.capitalize(), body)
+        _conv += n1 + n2
+    if _conv:
+        changed = True
+        print(f"AU spelling: converted {_conv} word(s)")
     us = sorted(set(re.findall(r"\b(color|favor|organiz|analyz|optimiz|behavior)\w*", body, re.I)))
     if us:
-        print(f"WARN: US spellings present, review: {us}")
+        print(f"WARN: US spellings remain, review: {us}")
     if changed:
         article["body_markdown"] = body
         print(f"Enriched article: Sources from {len(docs)} retrieved doc(s); "
