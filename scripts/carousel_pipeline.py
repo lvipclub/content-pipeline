@@ -736,7 +736,8 @@ def _enrich_article(article: dict, output: dict, slug: str):
     changed = False
     if not re.search(r"(?mi)^#{1,3}\s*sources\b", body):
         if docs:
-            lines = "\n".join(f"- {re.sub(r'\.pdf$', '', d, flags=re.I)}" for d in docs)
+            _pdf_re = re.compile(r"\.pdf$", re.I)
+            lines = "\n".join(f"- {_pdf_re.sub('', d)}" for d in docs)
         else:
             lines = "- XINCA HVAC knowledge base (retrieved documents unavailable)"
         body += f"\n\n## Sources\n{lines}\n"
