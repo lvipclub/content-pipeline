@@ -10,6 +10,7 @@ Runs as a no_agent Hermes cron. State file enables idempotent resume.
 """
 from __future__ import annotations  # py3.9 compat: PEP 604 annotations are lazy strings
 import json
+import re
 import os
 import sys
 import time
@@ -22,7 +23,18 @@ from datetime import datetime, timezone
 # ── Config ──────────────────────────────────────────────────
 # T2.5 (2026-08-18): VPS Dify via SSH tunnel (18081 -> VPS :8081). MMM Dify retired for
 # VPS-bound apps; cron env is sanitized so the env override is unreliable — default here.
-DIFY_BASE    = os.environ.get("DIFY_BASE_URL", "http://127.0.0.1:18081/v1")
+DIFY_BASE    = os.environ.get("DIFY_BASE_URL", "http://127.0.0.1/v1")
+# C3: cron subprocess env is sanitized — fall back to ~/.hermes/.env for base URL too
+if not os.environ.get("DIFY_BASE_URL") and os.path.exists(os.path.expanduser("~/.hermes/.env")):
+    try:
+        with open(os.path.expanduser("~/.hermes/.env"), "r", encoding="utf-8", errors="replace") as _f:
+            for _line in _f:
+                _line = _line.strip()
+                if _line.startswith("DIFY_BASE_URL="):
+                    DIFY_BASE = _line.split("=", 1)[1].strip().strip('"').strip("'")
+                    break
+    except Exception:
+        pass
 DIFY_APP_ID  = os.environ.get("DIFY_CAROUSEL_APP_ID", "")
 DIFY_API_KEY = os.environ.get("DIFY_CAROUSEL_API_KEY", "")
 TG_BOT_TOKEN = os.environ.get("TG_BOT_TOKEN")  # optional — announcement folded into Helen's morning brief
@@ -197,6 +209,16 @@ def call_dify_workflow(topic: str) -> dict | None:
                 if missing:
                     print(f"WARNING: Dify output missing fields: {missing}")
                     output["_missing_fields"] = missing
+
+                # KB grounding evidence (2026-10-27): retrieved doc names feed the
+                # mandatory Sources section and the KB-grounding gate below.
+                _meta = result.get("metadata") or {}
+                _docs = []
+                for _r in (_meta.get("retriever_resources") or []):
+                    _dn = _r.get("document_name") or ""
+                    if _dn and _dn not in _docs:
+                        _docs.append(_dn)
+                output["_retrieved_docs"] = _docs
 
                 return output
 
@@ -654,18 +676,110 @@ const jsonLd = {{
 
 
 # ── Main Pipeline ───────────────────────────────────────────
-def main(topic: str = None, resume: bool = False):
+# ── Output repair + enrichment (2026-10-27 review: the live 13 Aug article had
+#    no Sources and no Related Articles, and the article field can arrive as a
+#    malformed JSON string) ──────────────────────────────────────────────────
+def _repair_article(output: dict):
+    """Coerce output['article'] into a dict; repair malformed JSON strings."""
+    article = output.get("article")
+    if isinstance(article, dict):
+        return article
+    if isinstance(article, str):
+        cleaned = re.sub(r".*?</think>", "", article, flags=re.DOTALL).strip()
+        cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", cleaned).strip()
+        candidates = [cleaned]
+        if not cleaned.rstrip().endswith("}"):
+            candidates.append(cleaned.rstrip().rstrip(",") + '"}')  # unterminated string
+        last = cleaned.rfind("}")
+        if last != -1:
+            candidates.append(cleaned[: last + 1])                 # trailing garbage
+        for cand in candidates:
+            if not cand:
+                continue
+            try:
+                parsed = json.loads(cand, strict=False)
+                if isinstance(parsed, dict):
+                    return parsed
+            except (json.JSONDecodeError, TypeError, ValueError):
+                continue
+    return None
+
+
+def _kb_related_articles(exclude_slug: str, limit: int = 3):
+    """Most recent articles from the ai-xinca catalogue, excluding this one."""
+    try:
+        with open(os.path.join(AIXINCA_REPO, "src", "data", "articles.json")) as f:
+            arts = json.load(f)
+        arts = arts if isinstance(arts, list) else list(arts.values())
+        rows = []
+        for a in arts:
+            if not isinstance(a, dict):
+                continue
+            s = a.get("slug") or ""
+            if not s or s == exclude_slug:
+                continue
+            rows.append((str(a.get("date") or a.get("datePublished") or ""), s, a.get("title") or s))
+        rows.sort(reverse=True)
+        return [(s, t) for _, s, t in rows[:limit]]
+    except OSError as e:
+        print(f"Related Articles lookup failed: {e}")
+        return []
+
+
+_EMOJI_RE = re.compile(r"[\U0001F300-\U0001FAFF\u2600-\u27BF\uFE0F]")
+
+
+def _enrich_article(article: dict, output: dict, slug: str):
+    """Enforce Sources (from retrieved KB docs) + Related Articles; strip emoji."""
+    body = article.get("body_markdown") or ""
+    docs = output.get("_retrieved_docs") or []
+    changed = False
+    if not re.search(r"(?mi)^#{1,3}\s*sources\b", body):
+        if docs:
+            lines = "\n".join(f"- {re.sub(r'\.pdf$', '', d, flags=re.I)}" for d in docs)
+        else:
+            lines = "- XINCA HVAC knowledge base (retrieved documents unavailable)"
+        body += f"\n\n## Sources\n{lines}\n"
+        changed = True
+    if "Related Articles" not in body:
+        rels = _kb_related_articles(slug)
+        if rels:
+            lines = "\n".join(f"- [{t}](https://help.xinca.com/a/{s}/)" for s, t in rels)
+            body += f"\n\n## Related Articles\n{lines}\n"
+            changed = True
+    cleaned = _EMOJI_RE.sub("", body)
+    if cleaned != body:
+        changed = True
+        body = cleaned
+    us = sorted(set(re.findall(r"\b(color|favor|organiz|analyz|optimiz|behavior)\w*", body, re.I)))
+    if us:
+        print(f"WARN: US spellings present, review: {us}")
+    if changed:
+        article["body_markdown"] = body
+        print(f"Enriched article: Sources from {len(docs)} retrieved doc(s); "
+              f"Related Articles {'added' if 'Related Articles' in body else 'not available'}")
+
+
+def main(topic: str = None, resume: bool = False, publish: bool = False):
     ensure_dirs()
 
     # Check if a run is already in progress
+    # W3 editorial gate (2026-10-27): draft-only by default. Nothing is posted
+    # to Telegram or deployed to the live site until an approved publish run
+    # (--publish, or CAROUSEL_DRAFT_ONLY=0).
+    draft_only = (not publish) and os.environ.get("CAROUSEL_DRAFT_ONLY", "1") != "0"
+
     if not resume and step_done("deployed"):
-        state = load_state()
-        last_run = state["steps"]["deployed"]["at"]
-        print(f"Previous run completed at {last_run}. Nothing to do.")
-        return
+        # Weekly cycle (2026-10-27): a completed run resets so the next scheduled
+        # run starts a fresh article. An empty queue still exits cleanly below.
+        print("Previous run completed - resetting state for the next article.")
+        try:
+            os.replace(STATE_FILE, STATE_FILE + ".prev")
+        except OSError:
+            pass
 
     # ── Step 1: Pick Topic ──
-    if not step_done("dify_called") or resume:
+    if not step_done("dify_called"):
         topic = pick_topic(topic)
         if not topic:
             print("No topic available — skipping run")
@@ -676,7 +790,7 @@ def main(topic: str = None, resume: bool = False):
         topic = state.get("topic", "unknown")
 
     # ── Step 2: Call Dify ──
-    if not step_done("dify_called") or resume:
+    if not step_done("dify_called"):
         print(f"Calling Dify workflow for: {topic}")
         output = call_dify_workflow(topic)
         if not output:
@@ -707,11 +821,61 @@ def main(topic: str = None, resume: bool = False):
 
     slug = output.get("slug", topic.replace(" ", "-")[:50])
     slides = output.get("slides", [])
-    article = output.get("article", {})
+    # Dify LLM nodes occasionally leak <think> reasoning into the slides
+    # variable (2026-08-05 + 2026-08-06 incidents). Strip think blocks and
+    # coerce a stringified array back to a list before the format guard.
+    if isinstance(slides, str):
+        cleaned = re.sub(r"<think>.*?</think>", "", slides, flags=re.DOTALL).strip()
+        try:
+            parsed = json.loads(cleaned)
+            if isinstance(parsed, list):
+                slides = parsed
+                output["slides"] = parsed
+        except (json.JSONDecodeError, TypeError):
+            pass
+    article = _repair_article(output)
+    if article is not None:
+        output["article"] = article
     hero_prompt = output.get("hero_prompt", "")
 
     print(f"Slug: {slug}")
     print(f"Slides: {len(slides)}")
+
+    # Dify output format guard (2026-08-05 incident: the workflow returned an
+    # LLM <think> block as "slides" — a 2.3KB string — which crashed rendering
+    # with AttributeError: 'str' object has no attribute 'get' after already
+    # generating a hero image from a garbage prompt). Validate BEFORE touching
+    # the filesystem; on invalid output reset the dependent steps so the next
+    # run re-calls Dify, and exit non-zero so the cron failure is meaningful.
+    invalid_reason = None
+    if not isinstance(slug, str) or not slug.strip():
+        invalid_reason = f"slug missing or not a string (got {type(slug).__name__!r})"
+    elif not isinstance(slides, list) or not slides or not all(
+        isinstance(s, dict) and isinstance(s.get("title"), str) and s["title"].strip()
+        for s in slides
+    ):
+        invalid_reason = (
+            f"slides must be a non-empty list of {{'title': str, ...}} dicts "
+            f"(got {type(slides).__name__}, len={len(slides) if isinstance(slides, (list, str)) else '?'})"
+        )
+    elif not isinstance(article, dict):
+        invalid_reason = f"article must be an object or repairable JSON string (got {type(article).__name__})"
+    elif not (output.get("_retrieved_docs") or []):
+        invalid_reason = "no KB chunks retrieved - article would not be KB-grounded; check Dify retrieval settings"
+    if invalid_reason:
+        print(f"❌ Dify output invalid: {invalid_reason}")
+        print("   Resetting dify_called/hero_generated state so the next run re-calls Dify.")
+        state = load_state() or {}
+        state.setdefault("steps", {}).pop("dify_called", None)
+        state.setdefault("steps", {}).pop("hero_generated", None)
+        try:
+            with open(STATE_FILE, "w") as f:
+                json.dump(state, f, indent=2)
+        except OSError as e:
+            print(f"   (state reset failed: {e})")
+        sys.exit(1)
+
+    _enrich_article(article, output, slug)
 
     # ── Step 3: Hero Image ──
     if hero_prompt and not step_done("hero_generated"):
@@ -738,7 +902,9 @@ def main(topic: str = None, resume: bool = False):
     # ── Step 6: TG Notification (optional) ──
     # Announcement is folded into Helen's daily brief (it reads the state file);
     # a direct channel post only happens if TG_BOT_TOKEN is configured.
-    if TG_BOT_TOKEN and not step_done("tg_posted"):
+    if draft_only:
+        print("DRAFT-ONLY: TG notification skipped")
+    elif TG_BOT_TOKEN and not step_done("tg_posted"):
         print("Posting TG notification...")
         tg_id = post_tg_notification(article, slug, slides)
         save_state("tg_posted", True, {"tg_message_id": tg_id})
@@ -748,6 +914,19 @@ def main(topic: str = None, resume: bool = False):
         create_astro_page(article, slug)
 
     # ── Step 8: Build & Deploy ──
+    if draft_only:
+        summary = os.path.join(OUTPUT_DIR, "DRAFT-SUMMARY.md")
+        with open(summary, "w") as f:
+            f.write(f"# Draft ready for approval - {slug}\n\n"
+                    f"- Topic: {topic}\n"
+                    f"- Title: {article.get('title', '?')}\n"
+                    f"- Sources: {', '.join(output.get('_retrieved_docs') or []) or 'n/a'}\n"
+                    f"- Slides: {len(slides)}\n"
+                    f"- Artifacts: {OUTPUT_DIR}/{slug}*\n\n"
+                    f"Publish with: /usr/bin/python3 ~/.hermes/scripts/carousel_pipeline.py --resume --publish\n")
+        print(f"DRAFT-ONLY: build/deploy skipped - summary at {summary}")
+        print("Publish with: /usr/bin/python3 ~/.hermes/scripts/carousel_pipeline.py --resume --publish")
+        return
     if not step_done("deployed"):
         print("Building and deploying...")
         success = build_and_deploy(slug)
@@ -766,5 +945,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Carousel Article Pipeline")
     parser.add_argument("--topic", help="Article topic (keyword phrase)")
     parser.add_argument("--resume", action="store_true", help="Resume from last incomplete step")
+    parser.add_argument("--publish", action="store_true", help="Publish: TG notification + build/deploy (default is draft-only)")
     args = parser.parse_args()
-    main(topic=args.topic, resume=args.resume)
+    main(topic=args.topic, resume=args.resume, publish=args.publish)
