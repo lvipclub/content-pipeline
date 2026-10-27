@@ -220,6 +220,16 @@ def call_dify_workflow(topic: str) -> dict | None:
                         _docs.append(_dn)
                 output["_retrieved_docs"] = _docs
 
+                # Semantic retry (2026-10-27): the article LLM sometimes burns the
+                # whole response on hidden reasoning -> empty article string.
+                # Retry the whole workflow call (LLM nondeterminism) before failing.
+                _art = output.get("article")
+                if (not isinstance(_art, dict) and not str(_art or "").strip()) or not _docs:
+                    print(f"Dify output unusable (article empty or no KB chunks) - attempt {attempt + 1}/3")
+                    if attempt < 2:
+                        time.sleep([10, 20][attempt])
+                    continue
+
                 return output
 
         except urllib.error.HTTPError as e:

@@ -168,18 +168,28 @@
   "published_at": "2026-08-06T10:04:42.318336+08:00"
  },
  "telegram-hvaccontrols-energy-codes-20260808": {
-  "status": "draft",
+  "status": "published",
   "platform": "telegram",
   "topic": "Energy efficiency — building energy codes, retrofit savings, sub-metering & MBCx",
   "draft_path": "content/drafts/2026-08-08/telegram-hvaccontrols-energy-codes.md",
-  "hero_image": "content/assets/hero-energy-codes-20260808.png"
+  "hero_image": "content/assets/hero-energy-codes-20260808.png",
+  "prev_status": "draft",
+  "approved_at": "2026-10-07T17:00:09+08:00",
+  "approved_by": "hvac-backlog-drain-20261007 (Marc: X+TG automated continue; LinkedIn frozen)",
+  "published_at": "2026-10-07T17:00:09+08:00",
+  "telegram_url": "https://t.me/hvaccontrols/29"
  },
  "x-xincahvac-energy-codes-20260808": {
-  "status": "draft",
+  "status": "published",
   "platform": "x",
   "topic": "Energy efficiency — MBCx, sub-metering & the tightening code baseline",
   "draft_path": "content/drafts/2026-08-08/x-xincahvac-energy-codes.md",
-  "hero_image": "content/assets/hero-energy-codes-20260808.png"
+  "hero_image": "content/assets/hero-energy-codes-20260808.png",
+  "prev_status": "draft",
+  "approved_at": "2026-10-07T17:00:09+08:00",
+  "approved_by": "hvac-backlog-drain-20261007 (Marc: X+TG automated continue; LinkedIn frozen)",
+  "published_at": "2026-10-07T17:00:09+08:00",
+  "x_url": "https://x.com/XincaHVAC/status/2107757325079732632"
  },
  "linkedin-energy-codes-20260808": {
   "status": "draft",
@@ -258,21 +268,31 @@
   "published_by": "content-drip"
  },
  "telegram-hvaccontrols-delta-t-20260822": {
-  "status": "draft",
+  "status": "published",
   "platform": "telegram",
   "topic": "Water-side — low delta-T syndrome in chilled water systems",
   "draft_path": "content/drafts/2026-08-22/telegram-hvaccontrols-delta-t.md",
   "hero_image": "content/assets/hero-delta-t-20260822.png",
   "created_at": "2026-08-22T09:00:00+08:00",
-  "created_by": "northstar-cron-2026-08-22"
+  "created_by": "northstar-cron-2026-08-22",
+  "prev_status": "draft",
+  "approved_at": "2026-10-09T10:02:49+08:00",
+  "approved_by": "hvac-backlog-drain-20261007 (Marc: X+TG automated continue; LinkedIn frozen)",
+  "published_at": "2026-10-09T10:02:49+08:00",
+  "telegram_url": "https://t.me/hvaccontrols/30"
  },
  "x-xincahvac-delta-t-20260822": {
-  "status": "draft",
+  "status": "published",
   "platform": "x",
   "topic": "Water-side — low delta-T syndrome in chilled water systems",
   "draft_path": "content/drafts/2026-08-22/x-xincahvac-delta-t.md",
   "created_at": "2026-08-22T09:00:00+08:00",
-  "created_by": "northstar-cron-2026-08-22"
+  "created_by": "northstar-cron-2026-08-22",
+  "prev_status": "draft",
+  "hero_image": "content/assets/hero-delta-t-20260822.png",
+  "approved_at": "2026-10-09T10:02:49+08:00",
+  "approved_by": "hvac-backlog-drain-20261007 (Marc: X+TG automated continue; LinkedIn frozen)",
+  "published_at": "2026-10-09T10:02:49+08:00"
  },
  "linkedin-delta-t-20260822": {
   "status": "draft",
@@ -291,21 +311,32 @@
   "published_by": "content-drip"
  },
  "telegram-hvaccontrols-energy-retrofit-20260824": {
-  "status": "draft",
+  "status": "published",
   "platform": "telegram",
   "topic": "Energy efficiency — the HVAC retrofit ladder: VSDs + resets before chiller replacement",
   "draft_path": "content/drafts/2026-08-24/telegram-hvaccontrols-energy-retrofit.md",
   "hero_image": "content/assets/hero-energy-retrofit-20260824.png",
   "created_at": "2026-08-24T09:00:00+08:00",
-  "created_by": "northstar-cron-2026-08-24"
+  "created_by": "northstar-cron-2026-08-24",
+  "prev_status": "draft",
+  "approved_at": "2026-10-14T10:00:16+08:00",
+  "approved_by": "hvac-backlog-drain-20261007 (Marc: X+TG automated continue; LinkedIn frozen)",
+  "published_at": "2026-10-14T10:00:16+08:00",
+  "telegram_url": "https://t.me/hvaccontrols/31"
  },
  "x-xincahvac-energy-retrofit-20260824": {
-  "status": "draft",
+  "status": "published",
   "platform": "x",
   "topic": "Energy efficiency — the HVAC retrofit ladder: VSDs + resets before chiller replacement",
   "draft_path": "content/drafts/2026-08-24/x-xincahvac-energy-retrofit.md",
   "created_at": "2026-08-24T09:00:00+08:00",
-  "created_by": "northstar-cron-2026-08-24"
+  "created_by": "northstar-cron-2026-08-24",
+  "prev_status": "draft",
+  "hero_image": "content/assets/hero-energy-retrofit-20260824.png",
+  "approved_at": "2026-10-14T10:00:16+08:00",
+  "approved_by": "hvac-backlog-drain-20261007 (Marc: X+TG automated continue; LinkedIn frozen)",
+  "published_at": "2026-10-14T10:00:16+08:00",
+  "x_url": "https://x.com/XincaHVAC/status/2110188897670160651"
  },
  "linkedin-energy-retrofit-20260824": {
   "status": "draft",
@@ -489,24 +520,34 @@
   "note": "Manual post — Marc Sir posts from personal profile"
  },
  "telegram-hvaccontrols-variable-flow-pumping-20260912": {
-  "status": "draft",
+  "status": "published",
   "created_at": "2026-09-12T09:00:00+08:00",
   "created_by": "northstar",
   "topic": "Water-side cluster #3 - variable-flow pumping: dP control of variable-speed pumps in variable-primary-flow (VPF) chilled water systems (dP sensor placement nearest vs critical index, setpoint reset by valve position/load, minimum speed floor, affinity-law cube energy savings).",
   "hero_image": "content/assets/hero-variable-flow-pumping-20260912.png",
-  "prev_status": null,
+  "prev_status": "draft",
   "source": "Northstar Sep 12 — Variable-flow pumping (water-side)",
-  "platform": "telegram"
+  "platform": "telegram",
+  "draft_path": "content/drafts/2026-09-12/telegram-hvaccontrols-variable-flow-pumping-2026-09-12.md",
+  "approved_at": "2026-10-16T10:00:28+08:00",
+  "approved_by": "hvac-backlog-drain-20261007 (Marc: X+TG automated continue; LinkedIn frozen)",
+  "published_at": "2026-10-16T10:00:28+08:00",
+  "telegram_url": "https://t.me/hvaccontrols/32"
  },
  "x-xincahvac-variable-flow-pumping-20260912": {
-  "status": "draft",
+  "status": "published",
   "created_at": "2026-09-12T09:00:00+08:00",
   "created_by": "northstar",
   "topic": "Water-side cluster #3 - variable-flow pumping: dP control of variable-speed pumps in variable-primary-flow (VPF) chilled water systems (dP sensor placement nearest vs critical index, setpoint reset by valve position/load, minimum speed floor, affinity-law cube energy savings).",
   "hero_image": "content/assets/hero-variable-flow-pumping-20260912.png",
-  "prev_status": null,
+  "prev_status": "draft",
   "source": "Northstar Sep 12 — Variable-flow pumping (water-side)",
-  "platform": "x"
+  "platform": "x",
+  "draft_path": "content/drafts/2026-09-12/x-xincahvac-variable-flow-pumping-2026-09-12.md",
+  "approved_at": "2026-10-16T10:00:28+08:00",
+  "approved_by": "hvac-backlog-drain-20261007 (Marc: X+TG automated continue; LinkedIn frozen)",
+  "published_at": "2026-10-16T10:00:28+08:00",
+  "x_url": "https://x.com/XincaHVAC/status/2110913713612235174"
  },
  "linkedin-variable-flow-pumping-20260912": {
   "status": "draft",
@@ -558,26 +599,36 @@
   "note": "Manual post — Marc Sir posts from personal profile"
  },
  "telegram-hvaccontrols-dc-aisle-containment-2026-09-19": {
-  "status": "draft",
+  "status": "published",
   "created_at": "2026-09-19T09:00:00+08:00",
   "created_by": "northstar",
   "topic": "Data centre cooling cluster - aisle containment retrofits: hot-aisle vs cold-aisle economics and retrofit constraints; where savings come from (CRAH fan energy, higher supply-air temperatures); seal-first sequence (blanking panels, brush grommets, floor cutouts); CRAH fan control to IT load; rack-inlet verification (ASHRAE TC 9.9).",
   "hero_image": "content/assets/hero-dc-aisle-containment-2026-09-19.png",
   "style_mode": "mascot",
-  "prev_status": null,
+  "prev_status": "draft",
   "source": "Northstar Sep 19 — DC aisle containment (data-centre cooling)",
-  "platform": "telegram"
+  "platform": "telegram",
+  "draft_path": "content/drafts/2026-09-19/telegram-hvaccontrols-dc-aisle-containment-2026-09-19.md",
+  "approved_at": "2026-10-19T10:00:16+08:00",
+  "approved_by": "hvac-backlog-drain-20261007 (Marc: X+TG automated continue; LinkedIn frozen)",
+  "published_at": "2026-10-19T10:00:16+08:00",
+  "telegram_url": "https://t.me/hvaccontrols/33"
  },
  "x-xincahvac-dc-aisle-containment-2026-09-19": {
-  "status": "draft",
+  "status": "published",
   "created_at": "2026-09-19T09:00:00+08:00",
   "created_by": "northstar",
   "topic": "Data centre cooling cluster - aisle containment retrofits: hot-aisle vs cold-aisle economics and retrofit constraints; where savings come from (CRAH fan energy, higher supply-air temperatures); seal-first sequence (blanking panels, brush grommets, floor cutouts); CRAH fan control to IT load; rack-inlet verification (ASHRAE TC 9.9).",
   "hero_image": "content/assets/hero-dc-aisle-containment-2026-09-19.png",
   "style_mode": "mascot",
-  "prev_status": null,
+  "prev_status": "draft",
   "source": "Northstar Sep 19 — DC aisle containment (data-centre cooling)",
-  "platform": "x"
+  "platform": "x",
+  "draft_path": "content/drafts/2026-09-19/x-xincahvac-dc-aisle-containment-2026-09-19.md",
+  "approved_at": "2026-10-19T10:00:16+08:00",
+  "approved_by": "hvac-backlog-drain-20261007 (Marc: X+TG automated continue; LinkedIn frozen)",
+  "published_at": "2026-10-19T10:00:16+08:00",
+  "x_url": "https://x.com/XincaHVAC/status/2112000828659867749"
  },
  "linkedin-dc-aisle-containment-2026-09-19": {
   "status": "draft",
@@ -591,26 +642,36 @@
   "platform": "linkedin"
  },
  "telegram-hvaccontrols-co2-dcv-ventilation-2026-09-24": {
-  "status": "draft",
+  "status": "published",
   "created_at": "2026-09-24T09:00:00+08:00",
   "created_by": "northstar",
   "topic": "IAQ cluster — CO₂-based demand-controlled ventilation (DCV): CO₂ as occupancy proxy; derived setpoints (ASHRAE 62.1 DCV provisions; EN 16798-1 categories); NDIR sensor drift, calibration and placement; reset floors and humid-climate latent trade-off.",
   "hero_image": "content/assets/hero-co2-dcv-ventilation-2026-09-24.png",
   "style_mode": "mascot",
-  "prev_status": null,
+  "prev_status": "draft",
   "source": "Northstar Sep 24 — CO₂ DCV ventilation (IAQ)",
-  "platform": "telegram"
+  "platform": "telegram",
+  "draft_path": "content/drafts/2026-09-24/telegram-hvaccontrols-co2-dcv-ventilation-2026-09-24.md",
+  "approved_at": "2026-10-23T10:13:24+08:00",
+  "approved_by": "hvac-backlog-drain-20261007 (Marc: X+TG automated continue; LinkedIn frozen)",
+  "published_at": "2026-10-23T10:13:24+08:00",
+  "telegram_url": "https://t.me/hvaccontrols/35"
  },
  "x-woofaasocial-co2-dcv-ventilation-2026-09-24": {
-  "status": "draft",
+  "status": "published",
   "created_at": "2026-09-24T09:00:00+08:00",
   "created_by": "northstar",
   "topic": "IAQ cluster — CO₂-based demand-controlled ventilation (DCV): CO₂ as occupancy proxy; derived setpoints (ASHRAE 62.1 DCV provisions; EN 16798-1 categories); NDIR sensor drift, calibration and placement; reset floors and humid-climate latent trade-off.",
   "hero_image": "content/assets/hero-co2-dcv-ventilation-2026-09-24.png",
   "style_mode": "mascot",
-  "prev_status": null,
+  "prev_status": "draft",
   "source": "Northstar Sep 24 — CO₂ DCV ventilation (IAQ)",
-  "platform": "x"
+  "platform": "x",
+  "draft_path": "content/drafts/2026-09-24/x-woofaasocial-co2-dcv-ventilation-2026-09-24.md",
+  "approved_at": "2026-10-23T10:13:24+08:00",
+  "approved_by": "hvac-backlog-drain-20261007 (Marc: X+TG automated continue; LinkedIn frozen)",
+  "published_at": "2026-10-23T10:13:24+08:00",
+  "x_url": "https://x.com/WoofaaSocial/status/2113453686982856788"
  },
  "linkedin-co2-dcv-ventilation-2026-09-24": {
   "status": "draft",
@@ -624,26 +685,36 @@
   "platform": "linkedin"
  },
  "telegram-hvaccontrols-actuator-control-signals-2026-09-21": {
-  "status": "draft",
+  "status": "published",
   "created_at": "2026-09-21T09:00:00+08:00",
   "created_by": "northstar",
   "topic": "Building controls cluster #4 — actuator control signal selection: on/off vs floating vs 0-10V/4-20mA modulating; matching signal type to the application; the ASHRAE Guideline 36 bus-communication note; retrofit implications (cable cores, point count).",
   "hero_image": "content/assets/hero-actuator-control-signals-2026-09-21.png",
   "style_mode": "mascot",
-  "prev_status": null,
+  "prev_status": "draft",
   "source": "Northstar Sep 21 — Actuator control signals (controls) [backfilled 2026-09-24]",
-  "platform": "telegram"
+  "platform": "telegram",
+  "draft_path": "content/drafts/2026-09-21/telegram-hvaccontrols-actuator-control-signals-2026-09-21.md",
+  "approved_at": "2026-10-21T10:00:43+08:00",
+  "approved_by": "hvac-backlog-drain-20261007 (Marc: X+TG automated continue; LinkedIn frozen)",
+  "published_at": "2026-10-21T10:00:43+08:00",
+  "telegram_url": "https://t.me/hvaccontrols/34"
  },
  "x-xincahvac-actuator-control-signals-2026-09-21": {
-  "status": "draft",
+  "status": "published",
   "created_at": "2026-09-21T09:00:00+08:00",
   "created_by": "northstar",
   "topic": "Building controls cluster #4 — actuator control signal selection: on/off vs floating vs 0-10V/4-20mA modulating; matching signal type to the application; the ASHRAE Guideline 36 bus-communication note; retrofit implications (cable cores, point count).",
   "hero_image": "content/assets/hero-actuator-control-signals-2026-09-21.png",
   "style_mode": "mascot",
-  "prev_status": null,
+  "prev_status": "draft",
   "source": "Northstar Sep 21 — Actuator control signals (controls) [backfilled 2026-09-24]",
-  "platform": "x"
+  "platform": "x",
+  "draft_path": "content/drafts/2026-09-21/x-xincahvac-actuator-control-signals-2026-09-21.md",
+  "approved_at": "2026-10-21T10:00:43+08:00",
+  "approved_by": "hvac-backlog-drain-20261007 (Marc: X+TG automated continue; LinkedIn frozen)",
+  "published_at": "2026-10-21T10:00:43+08:00",
+  "x_url": "https://x.com/XincaHVAC/status/2112725726042726550"
  },
  "linkedin-actuator-control-signals-2026-09-21": {
   "status": "draft",
@@ -657,26 +728,36 @@
   "platform": "linkedin"
  },
  "telegram-hvaccontrols-valve-authority-2026-09-26": {
-  "status": "draft",
+  "status": "published",
   "created_at": "2026-09-26T09:00:00+08:00",
   "created_by": "northstar",
   "topic": "Water-side cluster — control valve selection and authority: authority (valve share of circuit pressure drop) as the spec that decides control quality; the ~0.5 benchmark; oversizing as the silent failure (small lifts, hunting, low-delta-T at part load); equal-percentage paired with coil output curves; pressure-independent packages as the specifier's lever.",
   "hero_image": "content/assets/hero-valve-authority-2026-09-26.png",
   "style_mode": "mascot",
-  "prev_status": null,
+  "prev_status": "draft",
   "source": "Northstar Sep 26 — control valve selection & authority (water-side)",
-  "platform": "telegram"
+  "platform": "telegram",
+  "draft_path": "content/drafts/2026-09-26/telegram-hvaccontrols-valve-authority-2026-09-26.md",
+  "approved_at": "2026-10-26T10:12:26+08:00",
+  "approved_by": "hvac-backlog-drain-20261007 (Marc: X+TG automated continue; LinkedIn frozen)",
+  "published_at": "2026-10-26T10:12:26+08:00",
+  "telegram_url": "https://t.me/hvaccontrols/36"
  },
  "x-xincahvac-valve-authority-2026-09-26": {
-  "status": "draft",
+  "status": "published",
   "created_at": "2026-09-26T09:00:00+08:00",
   "created_by": "northstar",
   "topic": "Water-side cluster — control valve selection and authority: authority (valve share of circuit pressure drop) as the spec that decides control quality; the ~0.5 benchmark; oversizing as the silent failure (small lifts, hunting, low-delta-T at part load); equal-percentage paired with coil output curves; pressure-independent packages as the specifier's lever.",
   "hero_image": "content/assets/hero-valve-authority-2026-09-26.png",
   "style_mode": "mascot",
-  "prev_status": null,
+  "prev_status": "draft",
   "source": "Northstar Sep 26 — control valve selection & authority (water-side)",
-  "platform": "x"
+  "platform": "x",
+  "draft_path": "content/drafts/2026-09-26/x-xincahvac-valve-authority-2026-09-26.md",
+  "approved_at": "2026-10-26T10:12:26+08:00",
+  "approved_by": "hvac-backlog-drain-20261007 (Marc: X+TG automated continue; LinkedIn frozen)",
+  "published_at": "2026-10-26T10:12:26+08:00",
+  "x_url": "https://x.com/XincaHVAC/status/2114540605271625769"
  },
  "linkedin-valve-authority-2026-09-26": {
   "status": "draft",

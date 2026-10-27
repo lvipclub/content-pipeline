@@ -244,5 +244,94 @@
   "linkedin_note": "Manual post — spec-sheet at /Users/marcsir/workspace/content-pipeline/content/publish_ready/linkedin-damper-selection-20260928-linkedin.txt",
   "published_at": "2026-09-28T10:00:00+08:00",
   "source": "Northstar Sep 28 — Damper selection & authority (air-side) (autonomous publish 2026-09-10)"
+ },
+ "northstar-2026-08-08-energy-codes": {
+  "x_status": "success",
+  "x_url": "https://x.com/XincaHVAC/status/2107757325079732632",
+  "telegram_status": "success",
+  "telegram_url": "https://t.me/hvaccontrols/29",
+  "linkedin_url": null,
+  "linkedin_posted": null,
+  "linkedin_note": "lane frozen 2026-10-07 (Marc) — draft parked",
+  "published_at": "2026-10-07T17:00:09+08:00",
+  "drain_batch": "2026-08-08-energy-codes"
+ },
+ "northstar-2026-08-22-delta-t": {
+  "x_status": "skipped",
+  "x_url": null,
+  "telegram_status": "success",
+  "telegram_url": "https://t.me/hvaccontrols/30",
+  "linkedin_url": null,
+  "linkedin_posted": null,
+  "linkedin_note": "lane frozen 2026-10-07 (Marc) — draft parked",
+  "published_at": "2026-10-09T10:02:49+08:00",
+  "drain_batch": "2026-08-22-delta-t",
+  "x_error": "failed: {   \"detail\":\"credits depleted\",   \"status\":402,   \"title\":\"Payment Required\",   \"type\":\"https://api.x.com/2/problems/credits-depleted\" } "
+ },
+ "northstar-2026-08-24-energy-retrofit": {
+  "x_status": "success",
+  "x_url": "https://x.com/XincaHVAC/status/2110188897670160651",
+  "telegram_status": "success",
+  "telegram_url": "https://t.me/hvaccontrols/31",
+  "linkedin_url": null,
+  "linkedin_posted": null,
+  "linkedin_note": "lane frozen 2026-10-07 (Marc) — draft parked",
+  "published_at": "2026-10-14T10:00:16+08:00",
+  "drain_batch": "2026-08-24-energy-retrofit"
+ },
+ "northstar-2026-09-12-variable-flow-pumping": {
+  "x_status": "success",
+  "x_url": "https://x.com/XincaHVAC/status/2110913713612235174",
+  "telegram_status": "success",
+  "telegram_url": "https://t.me/hvaccontrols/32",
+  "linkedin_url": null,
+  "linkedin_posted": null,
+  "linkedin_note": "lane frozen 2026-10-07 (Marc) — draft parked",
+  "published_at": "2026-10-16T10:00:28+08:00",
+  "drain_batch": "2026-09-12-variable-flow-pumping"
+ },
+ "northstar-2026-09-19-dc-aisle-containment": {
+  "x_status": "success",
+  "x_url": "https://x.com/XincaHVAC/status/2112000828659867749",
+  "telegram_status": "success",
+  "telegram_url": "https://t.me/hvaccontrols/33",
+  "linkedin_url": null,
+  "linkedin_posted": null,
+  "linkedin_note": "lane frozen 2026-10-07 (Marc) — draft parked",
+  "published_at": "2026-10-19T10:00:16+08:00",
+  "drain_batch": "2026-09-19-dc-aisle-containment"
+ },
+ "northstar-2026-09-21-actuator-control-signals": {
+  "x_status": "success",
+  "x_url": "https://x.com/XincaHVAC/status/2112725726042726550",
+  "telegram_status": "success",
+  "telegram_url": "https://t.me/hvaccontrols/34",
+  "linkedin_url": null,
+  "linkedin_posted": null,
+  "linkedin_note": "lane frozen 2026-10-07 (Marc) — draft parked",
+  "published_at": "2026-10-21T10:00:43+08:00",
+  "drain_batch": "2026-09-21-actuator-control-signals"
+ },
+ "northstar-2026-09-24-co2-dcv-ventilation": {
+  "x_status": "success",
+  "x_url": "https://x.com/WoofaaSocial/status/2113453686982856788",
+  "telegram_status": "success",
+  "telegram_url": "https://t.me/hvaccontrols/35",
+  "linkedin_url": null,
+  "linkedin_posted": null,
+  "linkedin_note": "lane frozen 2026-10-07 (Marc) — draft parked",
+  "published_at": "2026-10-23T10:13:24+08:00",
+  "drain_batch": "2026-09-24-co2-dcv-ventilation"
+ },
+ "northstar-2026-09-26-valve-authority": {
+  "x_status": "success",
+  "x_url": "https://x.com/XincaHVAC/status/2114540605271625769",
+  "telegram_status": "success",
+  "telegram_url": "https://t.me/hvaccontrols/36",
+  "linkedin_url": null,
+  "linkedin_posted": null,
+  "linkedin_note": "lane frozen 2026-10-07 (Marc) — draft parked",
+  "published_at": "2026-10-26T10:12:26+08:00",
+  "drain_batch": "2026-09-26-valve-authority"
  }
 }
