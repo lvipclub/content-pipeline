@@ -230,8 +230,10 @@ def call_dify_workflow(topic: str) -> dict | None:
                 # whole response on hidden reasoning -> empty article string.
                 # Retry the whole workflow call (LLM nondeterminism) before failing.
                 _art = output.get("article")
-                if not isinstance(_art, dict) and not str(_art or "").strip():
-                    print(f"Dify output unusable (empty article) - attempt {attempt + 1}/3")
+                _bad_slides = not isinstance(output.get("slides"), list)
+                if (not isinstance(_art, dict) and not str(_art or "").strip()) or _bad_slides:
+                    why = "empty article" + (" + slides not a list" if _bad_slides else "")
+                    print(f"Dify output unusable ({why}) - attempt {attempt + 1}/3")
                     if attempt < 2:
                         time.sleep([10, 20][attempt])
                     continue
@@ -836,11 +838,12 @@ def main(topic: str = None, resume: bool = False, publish: bool = False):
         if not output:
             print("Dify workflow failed — aborting")
             return
-        save_state("dify_called", True)
-        # Save full output for inspection
+        # Save full output for inspection (path recorded so --resume continues,
+        # not re-calls — fixed 2026-10-27)
         out_file = os.path.join(OUTPUT_DIR, f"{topic.replace(' ', '-')[:40]}.json")
         with open(out_file, "w") as f:
             json.dump(output, f, indent=2)
+        save_state("dify_called", True, {"dify_output_file": out_file})
         print(f"Dify output saved: {out_file}")
     else:
         # Load from saved state
