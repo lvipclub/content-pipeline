@@ -23,7 +23,7 @@ from datetime import datetime, timezone
 # ── Config ──────────────────────────────────────────────────
 # T2.5 (2026-08-18): VPS Dify via SSH tunnel (18081 -> VPS :8081). MMM Dify retired for
 # VPS-bound apps; cron env is sanitized so the env override is unreliable — default here.
-DIFY_BASE    = os.environ.get("DIFY_BASE_URL", "http://127.0.0.1/v1")
+DIFY_BASE    = os.environ.get("DIFY_BASE_URL", "http://192.168.1.117/v1")
 # C3: cron subprocess env is sanitized — fall back to ~/.hermes/.env for base URL too
 if not os.environ.get("DIFY_BASE_URL") and os.path.exists(os.path.expanduser("~/.hermes/.env")):
     try:
@@ -591,10 +591,10 @@ def build_and_deploy(slug: str):
     result = subprocess.run(["git", "commit", "-m", commit_msg], capture_output=True, text=True)
     print(f"Git commit: {result.stdout.strip()[:80]}")
 
-    # Push master
-    result = subprocess.run(["git", "push", "origin", "master"], capture_output=True, text=True)
+    # Push main (remote has no master branch — 'push origin master' was silently failing)
+    result = subprocess.run(["git", "push", "origin", "main"], capture_output=True, text=True)
     if result.returncode != 0:
-        print(f"Push master failed: {result.stderr[:200]}")
+        print(f"Push main failed: {result.stderr[:200]}")
 
     # Deploy to gh-pages
     import tempfile
